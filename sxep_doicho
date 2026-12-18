@@ -1,0 +1,52 @@
+#include<stdio.h>
+#include<string.h>
+typedef struct{
+	char ten[30];
+	int ma;
+	float d1,d2,d3;
+}SV;
+void nhap(SV a[], int n){
+	for(int i=0;i<n;i++){
+		scanf("%d",&a[i].ma);
+		scanf("%s",a[i].ten);
+		scanf("%f%f%f",&a[i].d1,&a[i].d2,&a[i].d3);
+	}
+}
+void in(SV a[], int n){
+	for(int i=0;i<n;i++){
+		printf("%d ",a[i].ma);
+		printf("%s ",a[i].ten);
+		printf("%.2f %.2f %.2f %.2f\n",a[i].d1,a[i].d2, a[i].d3, (a[i].d1+a[i].d2+ a[i].d3)/3);
+		
+	}
+}
+void Swap(SV &a,SV &b){
+	SV temp=a;
+	a=b;
+	b=temp;
+}
+void sxep_doicho(SV a[], int n){
+	int vtmin;
+	for(int i=0;i<n-1;i++){
+		for(int j=i+1;j<n;j++){
+//			if(strcmp(a[j].ten,a[i].ten)){
+//			if(a[j].ma<a[vtmin].ma){
+			if(strcmp(a[j].ten,a[i].ten)<0 || 
+			(strcmp(a[j].ten,a[i].ten)==0  && a[j].ma>a[i].ma )){
+				Swap(a[i],a[j]);
+		}
+	}
+}
+}
+int main(){
+	SV a[100];
+	int n;
+	scanf("%d",&n);
+	nhap(a,n);
+	printf("ban dau\n");
+	in(a,n);
+	printf("\n");
+	sxep_doicho(a,n);
+	printf("sap xep\n");
+	in(a,n);
+}
